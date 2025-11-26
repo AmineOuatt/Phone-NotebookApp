@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Notebook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Phone Notebook</h1>
+            <p>Manage your contacts easily</p>
+        </header>
+
+        <div class="content">
+            <!-- Add Contact Form -->
+            <div class="form-container">
+                <h2 id="form-title">Add New Contact</h2>
+                <form id="contact-form">
+                    <input type="hidden" id="contact-id">
+                    
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" required placeholder="+1234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="2" placeholder="123 Main St, City"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Add Contact</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display:none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contacts List -->
+            <div class="contacts-container">
+                <h2>My Contacts</h2>
+                <div id="loading" class="loading">Loading contacts...</div>
+                <div id="contacts-list" class="contacts-list"></div>
+                <div id="empty-state" class="empty-state" style="display:none;">
+                    <p>No contacts yet. Add your first contact!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Same as root, plus frontend-specific (minimal since static)
+.env
+node_modules  # If you add JS deps later

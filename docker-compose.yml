@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    networks:
+      - app-network
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "3000:3000"  # Backend now on host port 3000
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_URI: mongodb://admin:password123@mongodb:27017/phone-notebook?authSource=admin
+      PORT: 3000  # Matches your .env
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - app-network
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "8080:80"  # Frontend moved to host port 8080 (Nginx internal port 80 unchanged)
+    depends_on:
+      - backend
+    networks:
+      - app-network
+volumes:
+  mongo-data:
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+# Build outputs (if you add bundling later)
+dist/
+build/
+
+# Logs
+*.log
